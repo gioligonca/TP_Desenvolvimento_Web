@@ -1,37 +1,92 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>David Bonnevile Oficial</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Bonneville Oficial</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-       <h1>David Bonnevile</h1>
-       <p>Realizador.Argumentador.Formador</p> 
-       <nav>
-        <button class="" href="">Filmes</button>
-        <button class="" href=""> Sobre </button>
-        <button class="" href=""> Novidades </button>
-       </nav>
-    </header>
-    <main>
-        <section>
-            //trailer
-            <h2>O Último Banho</h2>
-            <button id="">Saber Mais</button>
-        </section>
-    </main>
-    <article>
-        
-    </article>
-    <div> 
-        <p>Bio do David</p>
-        <button class="" href="" >Ver CV</button>
-        <button class="" href="">Contactos</button>
+
+  <header class="site-header">
+    <div class="brand">
+      <a href="#top" class="brand-name">David Bonneville</a>
+      <p class="brand-role">Realizador . Argumentista . Formador</p>
     </div>
-    <footer>
-        <h4>David Bonnevile</h4>
-    </footer>
+    <nav class="nav" id="nav">
+      <ul>
+        <li><a href="#filmografia">Filmografia</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <!-- Botão hambúrguer com 3 barras (☰) -->
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menu">&#9776;</button>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <!-- Ficheiro em videos/ (com faixa de áudio). Poster em imagens/ -->
+      <video id="hero-video" autoplay muted loop playsinline poster="imagens/poster-o-ultimo-banho.jpg">
+        <source src="videos/trailer-o-ultimo-banho.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-content">
+        <h1>O Último Banho</h1>
+        <a href="filmes/o-ultimo-banho.html" class="btn btn-hero">Ver mais</a>
+      </div>
+
+      <div class="hero-controls">
+        <button class="btn" id="sound-btn">Som: Desligado</button>
+        <button class="btn" id="pause-btn">Pausar trailer</button>
+      </div>
+    </section>
+
+    <section class="section" id="filmografia">
+      <div class="section-head">
+        <h2>Filmografia</h2>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn">Todos</button>
+          <button type="button" class="filter-btn">Longas-metragens</button>
+          <button type="button" class="filter-btn">Curtas-metragens</button>
+          <button type="button" class="filter-btn">Video Art</button>
+        </div>
+      </div>
+      <div class="grid" id="film-grid"></div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="about">
+        <div class="about-text">
+          <h2>Biografia</h2>
+          <p>David Bonneville é argumentista e realizador português. Escreveu e realizou <em>O Último Banho</em>, passado num Douro vinhateiro, que recebeu os Prémios Sophia de Melhor Filme, Argumento Original e Direção de Arte, e o Globo de Ouro de Melhor Atriz.</p>
+          <p>As suas curtas-metragens, como <em>Heiko</em>, <em>L'Arc-en-Ciel</em> e <em>Cigano</em>, foram selecionadas para festivais internacionais como Slamdance, Fantasporto, SXSW e Locarno.</p>
+          <p>É mestre em argumento pela University of Westminster, licenciado em Som e Imagem pela UCP/UPF e formado em realização pela DFFB/Fundação Gulbenkian. É docente e dá conferências em instituições como a Universidade de Leipzig, a University of Westminster e o Museu de Serralves.</p>
+        </div>
+        <div class="portrait">
+          <img src="imagens/david-bonneville.jpg" alt="Retrato do realizador David Bonneville" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <h2>Contacto</h2>
+      <div class="contacts">
+        <a class="contact" href="mailto:dbonneville1@gmail.com"><p>E-mail</p>dbonneville1@gmail.com</a>
+        <a class="contact" href="tel:+447500058133"><p>Telemóvel</p>+44 (0)75000 58 133</a>
+        <a class="contact" href="skype:david_bonneville?chat"><p>Skype</p>david_bonneville</a>
+        <a class="contact" href="https://www.instagram.com/david_bonneville_filmmaker/" target="_blank" rel="noopener"><p>Instagram</p>@david_bonneville_filmmaker</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="mailto:dbonneville1@gmail.com">dbonneville1@gmail.com</a>
+    <p>© 2026 David Bonneville. Todos os direitos reservados.</p>
+    <p>David Bonneville</p>
+  </footer>
+
+  <button class="btn back-top" id="back-top" aria-label="Voltar ao topo">↑</button>
 </body>
 </html>
