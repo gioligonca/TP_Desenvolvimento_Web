@@ -37,7 +37,8 @@ ul {
   list-style: none;
 }
 
-h1, h2 {
+h1,
+h2 {
   font-weight: 900;
 }
 
@@ -596,16 +597,16 @@ details ul {
   }
 
   .film-page {
-  padding: 112px 24px 48px;
-}
+    padding: 112px 24px 48px;
+  }
 
-.film-page h1 {
-  font-size: 36px;
-}
+  .film-page h1 {
+    font-size: 36px;
+  }
 
-.film-media {
-  height: 280px;
-}
+  .film-media {
+    height: 280px;
+  }
 }
 
 /* ---------- Telemóvel (até 480px) ---------- */
@@ -644,14 +645,14 @@ details ul {
   }
 
   .film-page {
-  padding: 104px 16px 40px;
-}
+    padding: 104px 16px 40px;
+  }
 
-.film-page h1 {
-  font-size: 30px;
-}
+  .film-page h1 {
+    font-size: 30px;
+  }
 
-.film-media {
-  height: 210px;
-}
+  .film-media {
+    height: 210px;
+  }
 }
