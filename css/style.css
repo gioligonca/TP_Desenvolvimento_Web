@@ -2,7 +2,6 @@
          David Bonneville · Folha de estilo
    --------------------------------------------------- */
 
-
 /* ---------- Base ---------- */
 * {
   box-sizing: border-box;
@@ -21,6 +20,7 @@ body {
   line-height: 1.6;
   background-color: #202020;
   background-image: linear-gradient(180deg, #202020, #313131);
+  min-height: 100vh;
 }
 
 img {
@@ -31,6 +31,7 @@ img {
 a {
   color: #f2f2f2;
   text-decoration: none;
+  transition: color 0.2s;
 }
 
 ul {
@@ -57,14 +58,16 @@ h2 {
   font-weight: 500;
   color: #f2f2f2;
   background-color: #2a2a2a;
+  border: 1px solid #444444;
   cursor: pointer;
   text-align: center;
-  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .btn:hover,
 .btn:active {
   transform: scale(0.96);
+  border-color: #e2b84f;
 }
 
 .btn.is-active {
@@ -145,7 +148,7 @@ a:focus {
   cursor: pointer;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (Página Principal) ---------- */
 .hero {
   position: relative;
   min-height: 520px;
@@ -186,6 +189,7 @@ a:focus {
 .btn-hero {
   background-color: #ffffff;
   color: #111111;
+  border: 0;
   padding: 13px 26px;
   font-size: 16px;
 }
@@ -208,7 +212,7 @@ a:focus {
   margin-left: 10px;
 }
 
-/* ---------- Secções ---------- */
+/* ---------- Secções (Página Principal) ---------- */
 .section {
   padding: 96px 64px;
 }
@@ -392,7 +396,7 @@ a.contact:hover p {
   font-size: 20px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s;
+  transition: opacity 0.3s, visibility 0.3s, background-color 0.2s;
 }
 
 .back-top.is-visible {
@@ -400,75 +404,108 @@ a.contact:hover p {
   visibility: visible;
 }
 
+.back-top:hover {
+  background-color: #e2b84f;
+  color: #111111;
+}
+
 /* ---------- Páginas individuais de filme ---------- */
 .film-page {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 130px 48px 64px;
+  padding: 80px 48px 64px;
 }
 
-.film-media {
-  height: 460px;
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: #1a1a1a;
-  border: 1px solid #808080;
+/* Cabeçalho do filme: Poster à esquerda + Info à direita */
+.filme-hero {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  align-items: start;
   margin-bottom: 24px;
+  margin-top:16px
 }
 
-.film-media img {
+.filme-poster img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.film-page h1 {
-  font-size: 48px;
-  line-height: 1.1;
-}
-
-.film-year {
-  color: #b5b5b5;
-  margin: 6px 0 16px;
-}
-
-.film-synopsis {
-  color: #b5b5b5;
-  max-width: 680px;
-  margin-bottom: 28px;
-}
-
-.accordions {
-  margin-bottom: 28px;
-}
-
-details {
-  background-color: #2a2a2a;
+  border-radius: 8px;
   border: 1px solid #808080;
-  border-radius: 6px;
-  padding: 14px 18px;
-  margin-bottom: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
-summary {
-  cursor: pointer;
+.filme-info h1 {
+  font-size: 46px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.filme-info p {
+  color: #d0d0d0;
+  margin-bottom: 14px;
+}
+
+.filme-info em {
+  color: #f2f2f2;
+  font-size: 17px;
+}
+
+.filme-info a {
+  color: #e2b84f;
   font-weight: 500;
 }
 
-details p,
-details li {
-  color: #b5b5b5;
+.filme-info a:hover {
+  text-decoration: underline;
+}
+
+/* Separadores (Acordeões) */
+.separadores {
+  margin-bottom: 32px;
+}
+
+.separadores details {
+  background-color: #2a2a2a;
+  border: 1px solid #808080;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+
+.separadores details[open],
+.separadores details:hover {
+  border-color: #e2b84f;
+}
+
+.separadores summary {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 17px;
+  color: #f2f2f2;
+}
+
+.separadores h4 {
+  color: #e2b84f;
+  font-size: 16px;
+  margin-top: 18px;
+  margin-bottom: 6px;
+}
+
+.separadores p,
+.separadores li {
+  color: #c4c4c4;
   margin-top: 8px;
   font-size: 15px;
 }
 
-details ul {
-  list-style: disc;
-  padding-left: 20px;
+.separadores strong {
+  color: #f2f2f2;
 }
 
-.back-link {
-  display: inline-block;
+.separadores ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin-top: 8px;
 }
 
 /* ---------- Tablet (até 768px) ---------- */
@@ -484,10 +521,6 @@ details ul {
 
   .brand-role {
     font-size: 14px;
-  }
-
-  .nav a {
-    font-size: 16px;
   }
 
   .menu-btn {
@@ -512,10 +545,6 @@ details ul {
     display: block;
   }
 
-  .nav ul {
-    display: block;
-  }
-
   .nav li {
     display: block;
     margin: 0;
@@ -524,6 +553,7 @@ details ul {
   .nav a {
     display: block;
     padding: 13px 16px;
+    font-size: 16px;
   }
 
   .hero h1 {
@@ -554,14 +584,6 @@ details ul {
     font-size: 28px;
   }
 
-  .section-head {
-    margin-bottom: 16px;
-  }
-
-  .filter-bar {
-    margin-top: 8px;
-  }
-
   .grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -573,10 +595,6 @@ details ul {
   .about {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-
-  .about-text {
-    margin-bottom: 0;
   }
 
   .portrait img {
@@ -596,16 +614,23 @@ details ul {
     padding: 24px;
   }
 
+  /* Filme em Tablet: poster em cima, texto em baixo */
   .film-page {
-    padding: 112px 24px 48px;
+    padding: 48px 24px;
   }
 
-  .film-page h1 {
+  .filme-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .filme-poster {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .filme-info h1 {
     font-size: 36px;
-  }
-
-  .film-media {
-    height: 280px;
   }
 }
 
@@ -624,16 +649,13 @@ details ul {
     font-size: 13px;
   }
 
-  .grid {
+  .grid,
+  .contacts {
     grid-template-columns: 1fr;
   }
 
   .card img {
     height: 200px;
-  }
-
-  .contacts {
-    grid-template-columns: 1fr;
   }
 
   .hero h1 {
@@ -645,14 +667,10 @@ details ul {
   }
 
   .film-page {
-    padding: 104px 16px 40px;
+    padding: 40px 16px;
   }
 
-  .film-page h1 {
+  .filme-info h1 {
     font-size: 30px;
-  }
-
-  .film-media {
-    height: 210px;
   }
 }
