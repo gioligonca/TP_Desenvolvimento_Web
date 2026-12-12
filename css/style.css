@@ -43,10 +43,6 @@ h2 {
   font-weight: 900;
 }
 
-.hidden {
-  display: none;
-}
-
 /* ---------- Botões ---------- */
 .btn {
   display: inline-block;
@@ -117,10 +113,6 @@ a:focus {
   margin-top: 12px;
 }
 
-.nav ul {
-  display: block;
-}
-
 .nav li {
   display: inline-block;
   margin-left: 26px;
@@ -173,11 +165,9 @@ a:focus {
   top: 50%;
   left: 0;
   display: inline-block;
-  padding: 24px 32px;
+  padding: 20px 28px;
   margin-left: 48px;
-  margin-top: -110px;
-  background-color: #202020;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .hero h1 {
@@ -196,7 +186,7 @@ a:focus {
 
 .btn-hero:hover,
 .btn-hero:active {
-  background-color: #000000;
+  background-color: #111111;
   color: #ffffff;
 }
 
@@ -252,15 +242,15 @@ a:focus {
 }
 
 .filter-btn:hover,
-.filter-btn:active,
+.filter-btn:active {
+  background-color: #e2b84f;
+  color: #111111;
+  transform: scale(0.96);
+}
+
 .filter-btn.is-active {
   background-color: #e2b84f;
   color: #111111;
-}
-
-.filter-btn:hover,
-.filter-btn:active {
-  transform: scale(0.96);
 }
 
 .filter-btn:focus {
@@ -300,6 +290,23 @@ a:focus {
   padding: 10px 12px;
 }
 
+.card-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f2f2f2;
+  margin-bottom: 2px;
+}
+
+.card-body p {
+  font-size: 12px;
+  color: #b5b5b5;
+}
+
+.hidden,
+.card.hidden {
+  display: none;
+}
+
 /* ---------- Biografia ---------- */
 .about {
   display: grid;
@@ -308,18 +315,10 @@ a:focus {
   width: 100%;
 }
 
-.about-text {
-  padding-right: 0;
-}
-
 .about p {
   color: #b5b5b5;
   margin-bottom: 16px;
   max-width: 680px;
-}
-
-.portrait {
-  width: 100%;
 }
 
 .portrait img {
@@ -534,8 +533,6 @@ a.contact:hover p {
     top: 100%;
     right: 16px;
     width: 240px;
-    max-height: 45%;
-    overflow-y: auto;
     background-color: #2a2a2a;
     border: 1px solid #808080;
     border-radius: 6px;
@@ -552,6 +549,7 @@ a.contact:hover p {
 
   .nav a {
     display: block;
+    font-size: 16px;
     padding: 13px 16px;
     font-size: 16px;
   }
