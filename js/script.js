@@ -101,3 +101,82 @@ if (backTopBtn) {
     });
   });
 }
+/* ---------- 5. Galeria de cartazes (páginas de filme) ---------- */
+const galeriaLinks = document.querySelectorAll("#galeria-cartazes a");
+const lightboxEl = document.getElementById("lightbox");
+const abrirGaleriaBtn = document.getElementById("abrir-galeria");
+
+if (galeriaLinks.length > 0 && lightboxEl) {
+  const lbImg = lightboxEl.querySelector("img");
+  let posicaoAtual = 0;
+
+  // Mostra o cartaz número "posicao" (volta ao início/fim se passar do limite)
+  function mostrarCartaz(posicao) {
+    if (posicao < 0) {
+      posicao = galeriaLinks.length - 1;
+    }
+    if (posicao >= galeriaLinks.length) {
+      posicao = 0;
+    }
+    posicaoAtual = posicao;
+    lbImg.src = galeriaLinks[posicao].href;
+    lbImg.alt = galeriaLinks[posicao].querySelector("img").alt;
+    
+  }
+
+  function abrirLightbox(posicao) {
+    mostrarCartaz(posicao);
+    lightboxEl.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function fecharLightbox() {
+    lightboxEl.classList.remove("is-open");
+    document.body.style.overflow = "";
+  }
+
+  // Clicar numa miniatura abre o cartaz correspondente
+  for (let i = 0; i < galeriaLinks.length; i++) {
+    galeriaLinks[i].addEventListener("click", function (e) {
+      e.preventDefault();
+      abrirLightbox(i);
+    });
+  }
+
+  // Botão "Ver cartazes" (só existe se usares a versão com botão)
+  if (abrirGaleriaBtn) {
+    abrirGaleriaBtn.addEventListener("click", function () {
+      abrirLightbox(0);
+    });
+  }
+
+  // Botões ✕, ← e →
+  lightboxEl.querySelector(".lb-close").addEventListener("click", fecharLightbox);
+  lightboxEl.querySelector(".lb-anterios").addEventListener("click", function () {
+    mostrarCartaz(posicaoAtual - 1);
+  });
+  lightboxEl.querySelector(".lb-seguinte").addEventListener("click", function () {
+    mostrarCartaz(posicaoAtual + 1);
+  });
+
+  // Clicar no fundo escuro fecha
+  lightboxEl.addEventListener("click", function (e) {
+    if (e.target === lightboxEl) {
+      fecharLightbox();
+    }
+  });
+
+  // Teclado: Esc fecha, setas mudam de cartaz
+  document.addEventListener("keydown", function (e) {
+    if (!lightboxEl.classList.contains("is-open")) {
+      return;
+    }
+    if (e.key === "Escape") {
+      fecharLightbox();
+    } else if (e.key === "ArrowLeft") {
+      mostrarCartaz(posicaoAtual - 1);
+    } else if (e.key === "ArrowRight") {
+      mostrarCartaz(posicaoAtual + 1);
+    }
+  });
+}

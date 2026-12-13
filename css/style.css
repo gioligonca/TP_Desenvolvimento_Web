@@ -415,7 +415,7 @@ a.contact:hover p {
   padding: 80px 48px 64px;
 }
 
-/* Cabeçalho do filme: Poster à esquerda + Info à direita */
+/* Cabeçalho do filme: Poster à esquerda mais a informaçao à direita */
 .filme-hero {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -505,6 +505,84 @@ a.contact:hover p {
   list-style: disc;
   padding-left: 20px;
   margin-top: 8px;
+}
+
+
+/* ---------- Galeria de cartazes ---------- */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.galeria a {
+  display: block;
+  border: 1px solid #808080;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.galeria a:hover {
+  transform: translateY(-3px);
+  border-color: #e2b84f;
+}
+
+.galeria img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background-color: #111111;
+}
+
+/* ---------- parte do efeito de galeria  ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100; 
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.92);
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 88vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox .lb-btn {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  font-size: 22px;
+}
+
+.lightbox .lb-close {
+  top: 20px;
+  right: 20px;
+}
+
+.lightbox .lb-anterios {
+  left: 20px;
+  top: 50%;
+  margin-top: -23px;
+}
+
+.lightbox .lb-seguinte {
+  right: 20px;
+  top: 50%;
+  margin-top: -23px;
 }
 
 /* ---------- Tablet (até 768px) ---------- */
@@ -671,4 +749,20 @@ a.contact:hover p {
   .filme-info h1 {
     font-size: 30px;
   }
+
+  /* ---------- parte do efeito de galeriano telemóvel ---------- */
+@media (max-width: 480px) {
+  .lightbox .lb-anterios {
+    left: 8px;
+  }
+
+  .lightbox .lb-seguinte {
+    right: 8px;
+  }
+
+  .lightbox img {
+    max-width: 100vw;
+    border-radius: 0;
+  }
+}
 }
