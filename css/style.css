@@ -71,12 +71,6 @@ h2 {
   color: #111111;
 }
 
-.btn:focus,
-a:focus {
-  outline: 2px solid #e2b84f;
-  outline-offset: 3px;
-}
-
 /* ---------- Cabeçalho ---------- */
 .topo {
   position: fixed;
