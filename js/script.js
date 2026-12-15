@@ -2,80 +2,77 @@
    David Bonneville · Script 
    --------------------------------------------------- */
 
-/* ---------- 1. Menu mobile ---------- */
+/* ---------- Menu hamburguer ---------- */
 const menuBtn = document.getElementById("menu-btn");
-const nav = document.getElementById("nav");
+const menu = document.getElementById("menu");
 
-if (menuBtn && nav) {
+if (menuBtn && menu) {
   menuBtn.addEventListener("click", function () {
-    if (nav.classList.contains("is-open")) {
-      nav.classList.remove("is-open");
+    if (menu.classList.contains("is-open")) {
+      menu.classList.remove("is-open");
     } else {
-      nav.classList.add("is-open");
+      menu.classList.add("is-open");
     }
   });
 
-  const navLinks = nav.querySelectorAll("a");
-  for (let i = 0; i < navLinks.length; i++) {
-    navLinks[i].addEventListener("click", function () {
-      nav.classList.remove("is-open");
+  const menuLinks = menu.querySelectorAll("a");
+  for (let i = 0; i < menuLinks.length; i++) {
+    menuLinks[i].addEventListener("click", function () {
+      menu.classList.remove("is-open");
     });
   }
 }
 
-/* ---------- 2. Controlos do vídeo hero ---------- */
-const heroVideo = document.getElementById("hero-video");
+/* ---------- Controlos do vídeo ---------- */
+const video = document.getElementById("video");
 const soundBtn = document.getElementById("sound-btn");
 const pauseBtn = document.getElementById("pause-btn");
 
-if (heroVideo && soundBtn) {
+if (video && soundBtn) {
   soundBtn.addEventListener("click", function () {
-    if (heroVideo.muted) {
-      heroVideo.muted = false;
+    if (video.muted) {
+      video.muted = false;
       soundBtn.textContent = "Som: Ligado";
     } else {
-      heroVideo.muted = true;
+      video.muted = true;
       soundBtn.textContent = "Som: Desligado";
     }
   });
 }
 
-if (heroVideo && pauseBtn) {
+if (video && pauseBtn) {
   pauseBtn.addEventListener("click", function () {
-    if (heroVideo.paused) {
-      heroVideo.play();
+    if (video.paused) {
+      video.play();
       pauseBtn.textContent = "Pausar trailer";
     } else {
-      heroVideo.pause();
+      video.pause();
       pauseBtn.textContent = "Retomar trailer";
     }
   });
 }
 
 /* ---------- 3. Filtro da filmografia ---------- */
-const filterBtns = document.querySelectorAll(".filter-btn");
-const filmCards = document.querySelectorAll("#film-grid .card");
+const filtroBtns = document.querySelectorAll(".filtro-btn");
+const filmeCards = document.querySelectorAll("#grelha .card");
 
-if (filterBtns.length > 0 && filmCards.length > 0) {
-  for (let i = 0; i < filterBtns.length; i++) {
-    filterBtns[i].addEventListener("click", function () {
-      const categoria = this.textContent.trim();
+if (filtroBtns.length > 0 && filmeCards.length > 0) {
+  for (let i = 0; i < filtroBtns.length; i++) {
+    filtroBtns[i].addEventListener("click", function () {
+      const categoriaFiltros = this.textContent.trim();
 
-      for (let j = 0; j < filterBtns.length; j++) {
-        filterBtns[j].classList.remove("is-active");
+      for (let j = 0; j < filtroBtns.length; j++) {
+        filtroBtns[j].classList.remove("is-active");
       }
       this.classList.add("is-active");
 
-      for (let k = 0; k < filmCards.length; k++) {
-        const catFilme = filmCards[k].getAttribute("data-categoria");
+      for (let k = 0; k < filmeCards.length; k++) {
+        const categoriaCard = filmeCards[k].getAttribute("data-categoria");
 
-        if (
-          categoria === "Todos" ||
-          (catFilme && catFilme.indexOf(categoria) !== -1)
-        ) {
-          filmCards[k].classList.remove("hidden");
+        if (categoriaFiltros === "Todos" || (categoriaCard && categoriaCard.indexOf(categoriaFiltros) !== -1)) {
+          filmeCards[k].classList.remove("hidden");
         } else {
-          filmCards[k].classList.add("hidden");
+          filmeCards[k].classList.add("hidden");
         }
       }
     });
@@ -83,7 +80,7 @@ if (filterBtns.length > 0 && filmCards.length > 0) {
 }
 
 /* ---------- 4. Botão voltar ao topo ---------- */
-const backTopBtn = document.getElementById("back-top");
+const backTopBtn = document.getElementById("btn-voltar-topo");
 
 if (backTopBtn) {
   window.addEventListener("scroll", function () {

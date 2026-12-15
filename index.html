@@ -12,12 +12,12 @@
 
 <body>
 
-  <header class="site-header">
-    <div class="brand">
-      <a href="#top" class="brand-name">David Bonneville</a>
-      <p class="brand-role">Realizador · Argumentista · Formador</p>
+  <header class="topo">
+    <div class="titulo">
+      <a href="#top" class="nome">David Bonneville</a>
+      <p class="funcao">Realizador · Argumentista · Formador</p>
     </div>
-    <nav class="nav" id="nav">
+    <nav class="menu" id="menu">
       <ul>
         <li><a href="#filmografia">Filmografia</a></li>
         <li><a href="#sobre">Sobre</a></li>
@@ -29,36 +29,36 @@
   </header>
 
   <main>
-    <section class="hero" id="top">
-      <video id="hero-video" autoplay muted loop playsinline>
+    <section class="capa" id="top">
+      <video id="video" autoplay muted loop playsinline>
         <source src="imagens/trailer.mp4" type="video/mp4">
       </video>
 
-      <div class="hero-content">
+      <div class="capa-texto">
         <h1>O Último Banho</h1>
         <a href="filmes/filme1.html" class="btn btn-hero">Ver mais</a>
       </div>
 
-      <div class="hero-controls">
+      <div class="controles">
         <button class="btn" id="sound-btn">Som: Desligado</button>
         <button class="btn" id="pause-btn">Pausar trailer</button>
       </div>
     </section>
 
-    <section class="section" id="filmografia">
-      <div class="section-head">
+    <section class="secao" id="filmografia">
+      <div class="container-filmes">
         <h2>Filmografia</h2>
-        <div class="filter-bar">
-          <button type="button" class="filter-btn">Todos</button>
-          <button type="button" class="filter-btn">Longas-metragens</button>
-          <button type="button" class="filter-btn">Curtas-metragens</button>
-          <button type="button" class="filter-btn">Video Art</button>
+        <div class="filtros">
+          <button type="button" class="filtro-btn">Todos</button>
+          <button type="button" class="filtro-btn">Longas-metragens</button>
+          <button type="button" class="filtro-btn">Curtas-metragens</button>
+          <button type="button" class="filtro-btn">Video Art</button>
         </div>
       </div>
-      <div class="grid" id="film-grid">
+      <div class="grelha" id="grelha">
         <a href="filmes/filme1.html" class="card" data-categoria="Longas-metragens">
           <img src="imagens/paginaPrincipal/o_ultimo_banho_frente.jpg" alt="O Último Banho">
-          <div class="card-body">
+          <div class="info">
             <h3>O Último Banho</h3>
             <p>2020 · Longa-metragem</p>
           </div>
@@ -66,7 +66,7 @@
 
         <a href="filmes/filme2.html" class="card" data-categoria="Curtas-metragens">
           <img src="imagens/paginaPrincipal/cigano_frente.jpg" alt="Cigano">
-          <div class="card-body">
+          <div class="info">
             <h3>Cigano</h3>
             <p>2013 · Curta-metragem</p>
           </div>
@@ -74,7 +74,7 @@
 
         <a href="filmes/filme3.html" class="card" data-categoria="Curtas-metragens">
           <img src="imagens/paginaPrincipal/l'arc_en_ciel_frente.jpg" alt="L'Arc-en-Ciel">
-          <div class="card-body">
+          <div class="info">
             <h3>L'Arc-en-Ciel</h3>
             <p>2009 · Curta-metragem</p>
           </div>
@@ -82,7 +82,7 @@
 
         <a href="filmes/filme4.html" class="card" data-categoria="Video Art">
           <img src="imagens/paginaPrincipal/eden_frente.png" alt="Éden">
-          <div class="card-body">
+          <div class="info">
             <h3>Éden</h3>
             <p>2009 · Video Art</p>
           </div>
@@ -90,7 +90,7 @@
 
         <a href="filmes/heiko.html" class="card" data-categoria="Curtas-metragens">
           <img src="imagens/paginaPrincipal/heiko_frente.jpg" alt="Heiko">
-          <div class="card-body">
+          <div class="info">
             <h3>Heiko</h3>
             <p>2008 · Curta-metragem</p>
           </div>
@@ -98,7 +98,7 @@
 
         <a href="filmes/photomaton.html" class="card" data-categoria="Curtas-metragens Video Art">
           <img src="imagens/paginaPrincipal/Photomaton_frente.jpg" alt="Photomaton">
-          <div class="card-body">
+          <div class="info">
             <h3>Photomaton</h3>
             <p>2007 · Curta-metragem · Video Art</p>
           </div>
@@ -106,7 +106,7 @@
 
         <a href="filmes/a-varanda.html" class="card" data-categoria="Video Art">
           <img src="imagens/paginaPrincipal/Varanda_frente.png" alt="A Varanda">
-          <div class="card-body">
+          <div class="info">
             <h3>A Varanda</h3>
             <p>2007 · Video Art</p>
           </div>
@@ -114,7 +114,7 @@
 
         <a href="filmes/maquete.html" class="card" data-categoria="Video Art">
           <img src="imagens/paginaPrincipal/Maquete_frente.png" alt="Maquete">
-          <div class="card-body">
+          <div class="info">
             <h3>Maquete</h3>
             <p>2005 · Video Art</p>
           </div>
@@ -122,7 +122,7 @@
 
         <a href="filmes/le-dejeuner-repeter.html" class="card" data-categoria="Video Art">
           <img src="imagens/paginaPrincipal/Le_Déjeuner_Répéter_frente.jpg" alt="Le Déjeuner Répéter">
-          <div class="card-body">
+          <div class="info">
             <h3>Le Déjeuner Répéter</h3>
             <p>2004 · Video Art</p>
           </div>
@@ -130,9 +130,9 @@
       </div>
     </section>
 
-    <section class="section" id="sobre">
-      <div class="about">
-        <div class="about-text">
+    <section class="secao" id="sobre">
+      <div class="sobre">
+        <div>
           <h2>Biografia</h2>
           <p>David Bonneville é argumentista e realizador português. Escreveu e realizou <em>O Último Banho</em>,
             passado num Douro vinhateiro, que recebeu os Prémios Sophia de Melhor Filme, Argumento Original e Direção de
@@ -143,38 +143,38 @@
             realização pela DFFB/Fundação Gulbenkian. É docente e dá conferências em instituições como a Universidade de
             Leipzig, a University of Westminster e o Museu de Serralves.</p>
         </div>
-        <div class="portrait">
-          <img src="imagens/paginaPrincipal/David_bio.jpg" alt="Retrato do realizador David Bonneville" />
+        <div class="foto">
+          <img src="imagens/paginaPrincipal/David_bio.jpg" alt="Retrato do realizador David Bonneville">
         </div>
       </div>
     </section>
 
-    <section class="section" id="contacto">
+    <section class="secao" id="contacto">
       <h2>Contacto</h2>
-      <div class="contacts">
-        <a class="contact" href="mailto:dbonneville1@gmail.com">
+      <div class="container-contactos">
+        <a class="contactos" href="mailto:dbonneville1@gmail.com">
           <p>E-mail</p>dbonneville1@gmail.com
         </a>
-        <a class="contact" href="tel:+447500058133">
+        <a class="contactos" href="tel:+447500058133">
           <p>Telemóvel</p>+44 (0)75000 58 133
         </a>
-        <a class="contact" href="skype:david_bonneville?chat">
+        <a class="contactos" href="skype:david_bonneville?chat">
           <p>Skype</p>david_bonneville
         </a>
-        <a class="contact" href="https://www.instagram.com/david_bonneville_filmmaker/" target="_blank" rel="noopener">
+        <a class="contactos" href="https://www.instagram.com/david_bonneville_filmmaker/" target="_blank">
           <p>Instagram</p>@david_bonneville_filmmaker
         </a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="rodape">
     <a href="mailto:dbonneville1@gmail.com">dbonneville1@gmail.com</a>
     <p>© 2026 David Bonneville. Todos os direitos reservados.</p>
     <p>David Bonneville</p>
   </footer>
 
-  <button class="btn back-top" id="back-top" aria-label="Voltar ao topo">↑</button>
+  <button class="btn btn-voltar-topo" id="btn-voltar-topo" aria-label="Voltar ao topo">↑</button>
 </body>
 
 </html>
